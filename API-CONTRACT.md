@@ -31,3 +31,9 @@ Viewer (monitor), Operator (routing/override), Technician (service), Admin (uten
 ## Validazione prima del collegamento reale
 
 Verificare implementazione HTTP/QNEthernet, capacità HTTPS/WSS o gateway, schema reale, eventi e autenticazione; testare PTT attivo durante richiesta, conflitti tra più client, RU offline, feedback discordante, restart, perdita rete, richieste duplicate e scadenza manutenzione. Collegare hardware soltanto dopo collaudo con carichi di prova e TX escluso. Il simulatore adotta regole volutamente semplificate, non rappresenta una validazione dell'interlock fisico.
+
+## Bande del profilo MOAS (proposta v0.3.1)
+
+- Il controller restituisce il catalogo risolto dal profilo MOAS attivo, con profileVersion, stationId, radioId, bandId stabile, label, intervalli LF/UF e antennaId ammessi per RX/TX. Una banda può avere più intervalli; non aggregare intervalli disgiunti in una gamma continua. Le unità di frequenza devono essere esplicite (Hz nella API proposta).
+- La PWA mostra solo le bande disponibili per STN/Radio; la selezione manuale invia bandId e revisione del profilo, non una frequenza CAT inventata. Il controller verifica la disponibilità e risolve i percorsi attraverso MOAS, ownership, interlock, PTT e feedback. Al cambio profilo invalidare il catalogo e ricaricare snapshot prima di consentire altri comandi.
+- Il catalogo DEMO-MOAS incluso in index.html è un esempio sintetico con 10 bande, intervalli indicativi e assegnazioni RU simulate, non un export del profilo MOAS reale né una dichiarazione delle frequenze autorizzate. Nessuna chiamata LIVE è implementata.
